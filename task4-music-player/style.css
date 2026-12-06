@@ -1,0 +1,77 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #2b2d42;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.player {
+  width: 100%;
+  max-width: 380px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+}
+
+.cover {
+  width: 150px; height: 150px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ef476f, #ffd166);
+  color: #fff;
+  font-size: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(239, 71, 111, 0.4);
+}
+.cover.spin { animation: spin 8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.info { text-align: center; margin-bottom: 14px; }
+.info h2 { font-size: 1.3rem; color: #2b2d42; }
+.info p { color: #777; font-size: 0.95rem; }
+
+input[type="range"] { width: 100%; accent-color: #ef476f; cursor: pointer; }
+.times { display: flex; justify-content: space-between; font-size: 0.8rem; color: #777; margin-top: 2px; }
+
+.controls { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 14px 0; }
+.controls button {
+  border: none;
+  background: #f1f1f5;
+  color: #2b2d42;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+.controls button:hover { background: #e2e2ea; }
+.controls button:active { transform: scale(0.92); }
+.controls .play { width: 58px; height: 58px; background: #ef476f; color: #fff; font-size: 1.3rem; }
+.controls .play:hover { background: #d93a60; }
+.controls .small { width: 36px; height: 36px; font-size: 1rem; color: #999; }
+.controls .small.active { background: #ffe3ea; color: #ef476f; }
+
+.volume { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+
+.list-title { font-size: 1rem; color: #2b2d42; margin-bottom: 8px; }
+.playlist { list-style: none; max-height: 190px; overflow-y: auto; border-top: 1px solid #eee; }
+.playlist li {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 8px;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  font-size: 0.92rem;
+  transition: background 0.2s;
+}
+.playlist li:hover { background: #f7f7fb; }
+.playlist li.active { background: #ffe3ea; color: #d93a60; font-weight: 600; }
+.playlist small { color: #888; font-weight: normal; }
